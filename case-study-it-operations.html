@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: IT operations data platform on Microsoft Fabric · Patryk Oleszczak</title>
+<meta name="description" content="How I built an IT operations data platform on Microsoft Fabric from zero for an enterprise client: architecture, key decisions, governance and results.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Case study: an IT operations data platform on Microsoft Fabric, built from zero">
+<meta property="og:description" content="The architecture, the decisions behind it and what changed, for an enterprise client on a small shared capacity.">
+<meta property="og:image" content="https://patrykoleszczak.github.io/assets/og-case.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://patrykoleszczak.github.io/case-study-it-operations.html">
+<meta property="og:url" content="https://patrykoleszczak.github.io/case-study-it-operations.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1e29'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Segoe UI,Arial' font-weight='800' font-size='30' fill='%235fd3ae'%3EPO%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Patryk Oleszczak<span> · Fabric Architect</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul id="nav-links">
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#start">Packages</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a class="cta" href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero cs-hero">
+  <div class="wrap cs-wrap">
+    <a class="back" href="index.html#work">← Selected work</a>
+    <div class="eyebrow" style="color:var(--green-l)">Case study · Enterprise client</div>
+    <h1>An IT operations data platform, <em>built from zero</em> on Microsoft Fabric</h1>
+    <p class="lead">IT service data was locked in an on-premises database and every report was built by hand. I designed and built the platform that now feeds IT operations reporting from one governed source, on a small capacity shared with other teams.</p>
+    <div class="facts">
+      <div><span>My role</span><b>Platform architect &amp; lead developer</b></div>
+      <div><span>Starting point</span><b>No platform, manual reports</b></div>
+      <div><span>Source</span><b>ITSM system, on-premises</b></div>
+      <div><span>Capacity</span><b>Small, shared with other teams</b></div>
+    </div>
+  </div>
+</header>
+
+<section class="s">
+  <div class="wrap cs-grid">
+    <div>
+      <div class="eyebrow">The challenge</div>
+      <h2>Reports nobody could change quickly</h2>
+      <p class="body">The IT operations team needed reliable reporting on its services and assets. The data lived in a database copy of the ITSM system inside the company network. There was no data platform, no shared model and no way to add a new table without new development work.</p>
+      <p class="body">The platform also had to share one small capacity with other teams, so every design choice had to be cheap to run as well as correct.</p>
+    </div>
+    <div class="goals">
+      <h4>Goals we agreed on</h4>
+      <ul>
+        <li>One trusted source for IT operations reporting</li>
+        <li>New source tables added without new code</li>
+        <li>Fresh data through the day, without overloading the source</li>
+        <li>Separate Development, Test and Production</li>
+        <li>Access managed through groups, never individuals</li>
+        <li>A platform the client's team can run and extend</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Architecture</div>
+      <h2>What I built</h2>
+      <p class="intro">A medallion architecture on OneLake, driven by one configuration table, deployed through three environments.</p>
+    </div>
+    <div class="flow">
+      <div class="c1"><b>ITSM system</b><span>on-premises database</span></div>
+      <div class="c2"><b>Gateway</b><span>secure copy, only changes</span></div>
+      <div class="c3"><b>Bronze</b><span>raw, time-limited</span></div>
+      <div class="c4"><b>Silver</b><span>merged on business keys</span></div>
+      <div class="c5"><b>Gold</b><span>star schemas</span></div>
+      <div class="c6"><b>Power BI</b><span>Direct Lake models</span></div>
+    </div>
+    <div class="control"><b>Control layer:</b> one config table (keys, load type, refresh interval per table) · watermarks and run status · health checks and alerts</div>
+    <div class="arch-notes">
+      <div><h4>Development → Test → Production</h4><p>Each environment is its own workspace set, promoted through deployment pipelines. Development and Test load sample data, so they cost a fraction of Production.</p></div>
+      <div><h4>Everything in Git</h4><p>Pipelines, notebooks, semantic models and reports live in Git with automated checks on every change, so developers can work in parallel on their own branches.</p></div>
+      <div><h4>Written decisions</h4><p>More than 40 architecture decision records explain what was chosen, what was rejected and why. A new developer reads them instead of guessing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Key decisions</div>
+      <h2>Eight decisions, and why they matter</h2>
+      <p class="intro">Architecture is a series of trade-offs. These are the ones that made the biggest difference, and the same thinking goes into every platform I build.</p>
+    </div>
+    <div class="decisions">
+      <article>
+        <div class="num">01</div>
+        <h3>One pipeline for every table</h3>
+        <p><b>Problem:</b> one pipeline per table becomes unmaintainable as the platform grows.</p>
+        <p><b>Decision:</b> a single generic pipeline loops over a configuration table. Each row names the source, keys, watermark column and load type.</p>
+        <p class="gain">Adding a source table is a row of configuration, not a development project.</p>
+      </article>
+      <article>
+        <div class="num">02</div>
+        <h3>Watermarks from the data, not the clock</h3>
+        <p><b>Problem:</b> using the pipeline's run time as the watermark silently skips rows that reach the source late.</p>
+        <p><b>Decision:</b> store the newest timestamp actually loaded, minus a short overlap. Silver merges on keys, so re-reading the overlap is harmless.</p>
+        <p class="gain">Late records are never lost, without reloading whole tables.</p>
+      </article>
+      <article>
+        <div class="num">03</div>
+        <h3>Each table on its own schedule</h3>
+        <p><b>Problem:</b> refreshing everything every hour wastes the source and the capacity; refreshing daily is too stale.</p>
+        <p><b>Decision:</b> one frequent trigger, but each table loads only when its own interval is due. Failed tables retry at the next run.</p>
+        <p class="gain">Fresh data where it matters, capacity saved everywhere else.</p>
+      </article>
+      <article>
+        <div class="num">04</div>
+        <h3>Parallel loads on a shared Spark session</h3>
+        <p><b>Problem:</b> loading tables one by one hits a ceiling, and naive parallelism multiplies Spark start-up time.</p>
+        <p><b>Decision:</b> parallel loading with a batch size set from measured run times, and notebooks sharing one Spark session.</p>
+        <p class="gain">Shorter runs on a small, shared capacity, with no upgrade needed.</p>
+      </article>
+      <article>
+        <div class="num">05</div>
+        <h3>Sample data in Development and Test</h3>
+        <p><b>Problem:</b> full loads in every environment would cost as much as Production; no loads mean no models to build.</p>
+        <p><b>Decision:</b> Development and Test load a few rows per table, which gives the full schema for building and testing models.</p>
+        <p class="gain">Three environments for the capacity cost of roughly one.</p>
+      </article>
+      <article>
+        <div class="num">06</div>
+        <h3>Reconcile with the source, don't assume</h3>
+        <p><b>Problem:</b> a table without a truly unique key can lose rows silently when it is merged, and nobody notices.</p>
+        <p><b>Decision:</b> such tables load as full snapshots, and a scheduled completeness check compares Gold with the source.</p>
+        <p class="gain">Reports you can defend in front of management, because gaps are found before users find them.</p>
+      </article>
+      <article>
+        <div class="num">07</div>
+        <h3>Direct Lake on OneLake</h3>
+        <p><b>Problem:</b> import models duplicate data and need their own refreshes; DirectQuery is slow.</p>
+        <p><b>Decision:</b> semantic models read Gold directly with Direct Lake on OneLake, kept as code in Git.</p>
+        <p class="gain">Fast reports with no extra copy of the data and nothing extra to refresh.</p>
+      </article>
+      <article>
+        <div class="num">08</div>
+        <h3>An alert for when alerts stop</h3>
+        <p><b>Problem:</b> a health check that silently stops running looks exactly like a healthy platform.</p>
+        <p><b>Decision:</b> a heartbeat rule raises an alert when no successful run appears in the expected window.</p>
+        <p class="gain">A silent failure is caught by the platform before a user notices stale data in a report.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap cs-grid">
+    <div>
+      <div class="eyebrow">How it is run</div>
+      <h2>Governed from the first week</h2>
+      <ul class="checks">
+        <li><b>Access through groups</b>, never individuals, with separate security roles per layer</li>
+        <li><b>Retention rules</b> per layer, so storage does not grow for ever</li>
+        <li><b>Runbook and health checks</b> for daily operation, failure alerts and recovery</li>
+        <li><b>Regular audits</b> of the platform against its own documentation, with findings tracked to closure</li>
+        <li><b>Automated checks</b> on every change before it reaches Production</li>
+      </ul>
+    </div>
+    <div>
+      <div class="eyebrow">AI-accelerated delivery</div>
+      <h2>Faster, under the same rules</h2>
+      <p class="body">I work with AI coding agents on the code in the platform repository, with custom review checks for code, documentation and decisions. The agents follow the same rules as a human developer: every change goes through Git, automated checks and my review.</p>
+      <p class="body">More gets delivered in the same time, and the documentation is updated in the same change as the code.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Results</div>
+      <h2>What changed</h2>
+    </div>
+    <div class="results">
+      <div><b>One governed source</b><span>all IT operations reports read the same Gold layer</span></div>
+      <div><b>New table = 1 config row</b><span>no new pipeline, no new notebook, no new code</span></div>
+      <div><b>No capacity upgrade</b><span>runs on the same shared capacity instead of the next size up, which costs twice as much</span></div>
+      <div><b>3 environments</b><span>Development, Test and Production, promoted through deployment pipelines</span></div>
+      <div><b>40+ written decisions</b><span>every major choice documented, with the alternatives rejected</span></div>
+      <div><b>Team-ready</b><span>documented and structured so another developer can join and work in parallel</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s contact">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--green-l)">Your project</div>
+    <h2>Want the same foundations for your data?</h2>
+    <p class="intro">The blueprint and the thinking behind these decisions come with every platform I build. The easiest way to start is one of two fixed-price packages: a one-week Cost Check of your current setup, or a Fabric Pilot on your own data.</p>
+    <div class="btns">
+      <a class="btn primary" href="index.html#start">See the starter packages</a>
+      <a class="btn ghost" href="index.html#contact">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Patryk Oleszczak · VAT ID PL8952295366 · Wrocław, Poland</span>
+    <span>Client name, data and identifying details withheld. Microsoft Fabric and Power BI are trademarks of Microsoft.</span>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>

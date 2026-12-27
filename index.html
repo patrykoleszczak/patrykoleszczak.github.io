@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patryk Oleszczak · Microsoft Fabric &amp; Power BI Architect</title>
+<meta name="description" content="Microsoft Fabric and Power BI architect. I design and build data platforms from an empty tenant to reports your business trusts: cheap to run, quick to extend, documented. Fixed-price starter packages, remote across the EU.">
+<link rel="canonical" href="https://patrykoleszczak.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Patryk Oleszczak · Microsoft Fabric &amp; Power BI Architect">
+<meta property="og:description" content="From an empty Fabric tenant to reports your business trusts. Fixed-price starter packages, remote across the EU.">
+<meta property="og:image" content="https://patrykoleszczak.github.io/assets/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://patrykoleszczak.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Patryk Oleszczak","jobTitle":"Microsoft Fabric and Power BI Architect","url":"https://patrykoleszczak.github.io/","image":"https://patrykoleszczak.github.io/assets/photo.jpg","sameAs":["https://www.linkedin.com/in/patryk-oleszczak-b327bb137"],"address":{"@type":"PostalAddress","addressLocality":"Wrocław","addressCountry":"PL"},"knowsAbout":["Microsoft Fabric","Power BI","Data architecture","Lakehouse","Direct Lake","DAX","PySpark"]}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1e29'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Segoe UI,Arial' font-weight='800' font-size='30' fill='%235fd3ae'%3EPO%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Patryk Oleszczak<span> · Fabric Architect</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul id="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#start">Packages</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="cta" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="who"><span class="avatar" aria-hidden="true"></span><span><b>Patryk Oleszczak</b> · Microsoft Fabric &amp; Power BI Architect</span></p>
+      <h1>From an empty Fabric tenant to reports your business trusts.</h1>
+      <p class="lead">I design and build Microsoft Fabric data platforms that are cheap to run, quick to extend and documented well enough for your own team to run them.</p>
+      <div class="btns">
+        <a class="btn primary" href="#start">See starter packages</a>
+        <a class="textlink" href="assets/Patryk_Oleszczak_Fabric_Architect_Portfolio.pdf" download>Download portfolio (PDF)</a>
+      </div>
+      <p class="micro">Wrocław, Poland · remote across the EU · fixed-price packages from €1,250</p>
+    </div>
+    <img class="portrait" src="assets/photo.jpg" alt="Patryk Oleszczak" width="800" height="832">
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section class="s" id="services">
+  <div class="wrap split">
+    <div>
+      <h2>What I do</h2>
+      <p class="intro">I work with companies that are starting on Microsoft Fabric or have outgrown their Power BI setup. Whatever the starting point, the work ends with code in your repository, decisions in writing and a team that knows how to run it.</p>
+    </div>
+    <div class="rows">
+      <article>
+        <h3>New Fabric platform</h3>
+        <p>Capacity sized for your workload, Bronze, Silver and Gold layers, DEV and PROD environments, Git and access rules, all in place from the first week. <a href="#start">Start with a Pilot&nbsp;→</a></p>
+      </article>
+      <article>
+        <h3>Power BI to Fabric migration</h3>
+        <p>Dozens of datasets, gateways and failing refreshes replaced by data loaded once into a lakehouse, with star-schema models on Direct Lake.</p>
+      </article>
+      <article>
+        <h3>Cost and performance</h3>
+        <p>I find what uses your capacity (models, refreshes, heavy DAX), rank the fixes by effort and impact, and implement them or guide your team. <a href="#start">Start with a Cost Check&nbsp;→</a></p>
+      </article>
+      <article>
+        <h3>BI standards and training</h3>
+        <p>Modelling, naming and release rules that developers follow, row-level security set up once, and hands-on training so business users can self-serve.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="s rule" id="work">
+  <div class="wrap">
+    <div class="head">
+      <p class="kick">Selected work · enterprise client</p>
+      <h2 class="xl">An IT operations data platform, built from zero on Microsoft Fabric</h2>
+      <p class="intro">I was the platform architect and lead developer. The client and its data stay confidential, so the architecture and the results are described in general terms.</p>
+    </div>
+
+    <dl class="figures">
+      <div><dt>2×</dt><dd>capacity bill avoided: an overloaded capacity fixed by tuning instead of moving up a size</dd></div>
+      <div><dt>1 row</dt><dd>of configuration to add a new source table, with no new notebook or pipeline</dd></div>
+      <div><dt>100+</dt><dd>tables with no <span style="white-space:nowrap">per-table</span> code, all loaded by one config-driven pipeline</dd></div>
+      <div><dt>40+</dt><dd>architecture decisions written down: what was chosen, what was rejected and why</dd></div>
+    </dl>
+
+    <div class="story">
+      <div>
+        <h3>Challenge</h3>
+        <p>IT service management data was locked in an on-premises database. Reporting was manual, slow to change, and there was no platform to build on.</p>
+      </div>
+      <div>
+        <h3>What I built</h3>
+        <p>A Fabric platform with Bronze, Silver and Gold layers, a secure link to the on-premises data with incremental loads, and one generic pipeline driven by configuration. Reports and models are kept as code and reviewed in Git.</p>
+      </div>
+      <div>
+        <h3>What changed</h3>
+        <p>IT operations reports now come from one governed source. New tables are onboarded by adding a config row, the platform runs on a small shared capacity without an upgrade, and access is granted to groups instead of individuals.</p>
+      </div>
+    </div>
+
+    <figure class="arch">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 452" role="img" aria-labelledby="t d">
+  <title id="t">Architecture of the IT operations data platform</title>
+  <desc id="d">IT service management data in an on-premises database passes through a data gateway into Microsoft Fabric. One generic pipeline loads Bronze, Silver and Gold layers, which feed Direct Lake models and Power BI reports. A control layer holds the config table, watermarks and health checks. Changes move from Git through Development, Test and Production.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#46545e"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#127a5e"/></marker>
+  </defs>
+  <style>
+    .ag-zone{fill:#f6f8f9;stroke:#d5dde2}
+    .ag-net{fill:none;stroke:#8a97a0;stroke-dasharray:5 4}
+    .ag-box{fill:#fff;stroke:#b9c4cb}
+    .ag-zl{font-size:11.5px;font-weight:700;letter-spacing:.14em;fill:#5c6973}
+    .ag-h{font-size:14px;font-weight:700;fill:#0f1e29}
+    .ag-s{font-size:12px;fill:#46545e}
+    .ag-ln{stroke:#46545e;stroke-width:1.4;fill:none}
+    .ag-ctl{stroke:#127a5e;stroke-width:1.3;stroke-dasharray:4 3;fill:none}
+    .ag-gh{font-size:14px;font-weight:700;fill:#0e6a51}
+  </style>
+
+  <!-- client network -->
+  <rect class="ag-net" x="1" y="1" width="212" height="250" rx="10"/>
+  <text class="ag-zl" x="18" y="26">CLIENT NETWORK</text>
+  <rect class="ag-box" x="18" y="46" width="178" height="56" rx="6"/>
+  <text class="ag-h" x="32" y="70">ITSM system</text><text class="ag-s" x="32" y="88">service and asset data</text>
+  <path class="ag-ln" d="M107 102v30" marker-end="url(#a)"/>
+  <rect class="ag-box" x="18" y="134" width="178" height="56" rx="6"/>
+  <text class="ag-h" x="32" y="158">Database copy</text><text class="ag-s" x="32" y="176">on-premises</text>
+  <text class="ag-s" x="18" y="226">Read through the gateway,</text><text class="ag-s" x="18" y="242">only rows that changed</text>
+
+  <!-- gateway -->
+  <path class="ag-ln" d="M196 162h36" />
+  <rect x="232" y="142" width="84" height="40" rx="20" fill="#0f1e29"/>
+  <text x="274" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Gateway</text>
+  <path class="ag-ln" d="M316 162h44" marker-end="url(#a)"/>
+
+  <!-- fabric -->
+  <rect class="ag-zone" x="336" y="1" width="783" height="450" rx="10"/>
+  <text class="ag-zl" x="356" y="26">MICROSOFT FABRIC · ONELAKE</text>
+
+  <!-- data path -->
+  <rect class="ag-box" x="362" y="124" width="128" height="76" rx="6"/>
+  <text class="ag-h" x="376" y="150">One pipeline</text><text class="ag-s" x="376" y="168">loops over the</text><text class="ag-s" x="376" y="184">config table</text>
+  <path class="ag-ln" d="M490 162h18" marker-end="url(#a)"/>
+
+  <rect class="ag-box" x="510" y="124" width="104" height="76" rx="6"/><rect x="510" y="124" width="104" height="6" rx="3" fill="#b87333"/>
+  <text class="ag-h" x="524" y="154">Bronze</text><text class="ag-s" x="524" y="172">raw copy,</text><text class="ag-s" x="524" y="188">time-limited</text>
+  <path class="ag-ln" d="M614 162h18" marker-end="url(#a)"/>
+
+  <rect class="ag-box" x="634" y="124" width="104" height="76" rx="6"/><rect x="634" y="124" width="104" height="6" rx="3" fill="#8a97a0"/>
+  <text class="ag-h" x="648" y="154">Silver</text><text class="ag-s" x="648" y="172">merged on</text><text class="ag-s" x="648" y="188">business keys</text>
+  <path class="ag-ln" d="M738 162h18" marker-end="url(#a)"/>
+
+  <rect class="ag-box" x="758" y="124" width="104" height="76" rx="6"/><rect x="758" y="124" width="104" height="6" rx="3" fill="#c9a227"/>
+  <text class="ag-h" x="772" y="154">Gold</text><text class="ag-s" x="772" y="172">star schemas</text>
+  <path class="ag-ln" d="M862 162h18" marker-end="url(#a)"/>
+
+  <rect class="ag-box" x="882" y="124" width="104" height="76" rx="6"/>
+  <text class="ag-h" x="896" y="154">Direct Lake</text><text class="ag-s" x="896" y="172">models read</text><text class="ag-s" x="896" y="188">Gold directly</text>
+  <path class="ag-ln" d="M986 162h18" marker-end="url(#a)"/>
+
+  <rect x="1006" y="124" width="96" height="76" rx="6" fill="#127a5e"/>
+  <text x="1020" y="154" font-size="14" font-weight="700" fill="#fff">Power BI</text><text x="1020" y="172" font-size="12" fill="#d9f2ea">reports for</text><text x="1020" y="188" font-size="12" fill="#d9f2ea">IT operations</text>
+
+  <!-- access -->
+  <rect class="ag-box" x="758" y="46" width="344" height="48" rx="6"/>
+  <text class="ag-h" x="772" y="67">Access through Entra groups</text><text class="ag-s" x="772" y="84">OneLake security roles, row-level security</text>
+  <path class="ag-ctl" d="M810 94v28" marker-end="url(#g)"/><path class="ag-ctl" d="M934 94v28" marker-end="url(#g)"/><path class="ag-ctl" d="M1054 94v28" marker-end="url(#g)"/>
+
+  <!-- control layer -->
+  <rect x="362" y="238" width="740" height="92" rx="6" fill="#e8f5f0" stroke="#bfe3d6"/>
+  <text class="ag-zl" x="378" y="260" fill="#0e6a51">CONTROL LAYER</text>
+  <text class="ag-gh" x="378" y="286">Config table</text><text class="ag-s" x="378" y="304">keys, load type and refresh</text><text class="ag-s" x="378" y="320">interval for every table</text>
+  <text class="ag-gh" x="620" y="286">Watermarks and run status</text><text class="ag-s" x="620" y="304">newest timestamp loaded, with</text><text class="ag-s" x="620" y="320">an overlap for late records</text>
+  <text class="ag-gh" x="872" y="286">Health checks</text><text class="ag-s" x="872" y="304">completeness check and</text><text class="ag-s" x="872" y="320">an alert when runs stop</text>
+  <path class="ag-ctl" d="M426 238v-36" marker-end="url(#g)"/>
+
+  <!-- delivery -->
+  <text class="ag-zl" x="362" y="372">HOW CHANGES REACH PRODUCTION</text>
+  <rect class="ag-box" x="362" y="386" width="230" height="44" rx="6"/>
+  <text class="ag-h" x="376" y="406">Git</text><text class="ag-s" x="376" y="422">pipelines, models and reports</text>
+  <path class="ag-ln" d="M592 408h20" marker-end="url(#a)"/>
+  <rect class="ag-box" x="614" y="386" width="150" height="44" rx="6"/>
+  <text class="ag-h" x="628" y="406">Automated checks</text><text class="ag-s" x="628" y="422">on every change</text>
+  <path class="ag-ln" d="M764 408h20" marker-end="url(#a)"/>
+  <rect class="ag-box" x="786" y="386" width="92" height="44" rx="6"/>
+  <text class="ag-h" x="800" y="406">DEV</text><text class="ag-s" x="800" y="422">sample data</text>
+  <path class="ag-ln" d="M878 408h18" marker-end="url(#a)"/>
+  <rect class="ag-box" x="898" y="386" width="92" height="44" rx="6"/>
+  <text class="ag-h" x="912" y="406">TEST</text><text class="ag-s" x="912" y="422">sample data</text>
+  <path class="ag-ln" d="M990 408h18" marker-end="url(#a)"/>
+  <rect x="1010" y="386" width="92" height="44" rx="6" fill="#0f1e29"/>
+  <text x="1024" y="406" font-size="14" font-weight="700" fill="#fff">PROD</text><text x="1024" y="422" font-size="12" fill="#c9d4db">full loads</text>
+</svg>
+      <div class="flow">
+        <div class="c1"><b>ITSM system</b><span>on-premises database</span></div>
+        <div class="c2"><b>Gateway</b><span>only rows that changed</span></div>
+        <div class="c3"><b>Bronze</b><span>raw copy, time-limited</span></div>
+        <div class="c4"><b>Silver</b><span>merged on business keys</span></div>
+        <div class="c5"><b>Gold</b><span>star schemas</span></div>
+        <div class="c6"><b>Power BI</b><span>Direct Lake models</span></div>
+      </div>
+      <div class="control"><b>Control layer:</b> config table, watermarks and run status, health checks and alerts</div>
+      <figcaption>The platform as built. For a new client I adapt the same architecture to their sources, users and budget.</figcaption>
+    </figure>
+    <a class="more" href="case-study-it-operations.html">Read the full case study: architecture and 8 key decisions&nbsp;→</a>
+
+    <h3 class="sub">Earlier Power BI work</h3>
+    <ul class="earlier">
+      <li><div><b>A BI function from scratch</b><span>Sole Power BI developer · industrial manufacturer</span></div><p>I set the modelling and release standards, built secured models for cloud and on-premises data, and trained business users to build their own reports.</p></li>
+      <li><div><b>Faster reports across departments</b><span>Power BI consultant · manufacturing, contract</span></div><p>Reports for several departments, tuned to stay fast on large datasets, with data quality problems traced to the source instead of patched in the report.</p></li>
+      <li><div><b>One reporting standard for EMEA</b><span>Reporting &amp; analysis · global medical devices company</span></div><p>Aligned KPI reporting with teams in Mexico, the USA and Costa Rica, and presented the results to senior management.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- STARTER PACKAGES -->
+<section class="s alt" id="start">
+  <div class="wrap">
+    <div class="head">
+      <h2>Two fixed-price ways to start</h2>
+      <p class="intro">Both are small, clearly scoped and priced upfront, so you see results on your own data before committing to anything bigger.</p>
+    </div>
+    <div class="packs">
+      <article class="pack">
+        <div class="pk-top">
+          <span class="tag2">Already on Fabric or Power BI</span>
+          <h3>Fabric &amp; Power BI Cost Check</h3>
+          <p class="pk-lead">Find out what burns your capacity, why reports are slow, and what to fix first, with the saving of each fix estimated.</p>
+        </div>
+        <ul class="del2">
+          <li>Capacity usage analysis: peaks, throttling and what drives them</li>
+          <li>Heaviest models, refreshes and DAX queries, ranked</li>
+          <li>Fix list with estimated saving or headroom per item</li>
+          <li>Whether you can drop a capacity size, or need one at all</li>
+          <li>60-minute walkthrough with your team</li>
+        </ul>
+        <div class="price"><b>€1,250</b><span>net · about 1 week · remote</span></div>
+        <div class="guarantee"><b>Guarantee:</b> if the report doesn't identify savings or freed capacity worth at least the fee over 12 months, you don't pay. <a href="#faq">How savings are calculated</a></div>
+        <p class="roi">For scale: moving from F32 to F16 saves about $2,100 a month at US pay-as-you-go list price.</p>
+        <a class="btn primary" href="#contact">Book a Cost Check</a>
+      </article>
+      <article class="pack dark">
+        <div class="pk-top">
+          <span class="tag2">Starting with Fabric</span>
+          <h3>Fabric Pilot</h3>
+          <p class="pk-lead">A working platform on your own data in 4 to 6 weeks, built on the same foundations as a full production platform.</p>
+        </div>
+        <ul class="del2">
+          <li>Week 1: architecture and capacity sizing for your case</li>
+          <li>Workspaces, DEV/PROD, Git and access through Entra groups</li>
+          <li>One source system loaded through Bronze, Silver and Gold</li>
+          <li>One Direct Lake model and a first report, built with your users</li>
+          <li>Documentation, handover session and a roadmap for the next sources</li>
+        </ul>
+        <div class="price"><b>from €7,000</b><span>net · 4–6 weeks · remote</span></div>
+        <div class="guarantee"><b>No lock-in:</b> everything is built in your tenant and your Git. Continue with me or with your own team.</div>
+        <p class="roi">You end with a governed platform on your own data that you can extend the day the pilot ends.</p>
+        <a class="btn primary" href="#contact">Plan a Pilot</a>
+      </article>
+    </div>
+    <div class="report">
+      <div>
+        <h3>What a Cost Check report looks like</h3>
+        <p>Three pages you can act on: what uses your capacity, the fixes ranked by effort, and the savings calculated line by line, down to the guarantee check.</p>
+        <a class="more" href="assets/Cost_Check_Sample_Report.pdf">Open the sample report (PDF)&nbsp;→</a>
+        <p class="fine">The sample uses a fictional client and figures.</p>
+      </div>
+      <a class="pages" href="assets/Cost_Check_Sample_Report.pdf" aria-label="Open the sample Cost Check report">
+        <img src="assets/report-p1.webp" alt="First page of the sample report: summary, capacity today and what uses the capacity" width="800" height="1033" loading="lazy">
+        <img src="assets/report-p2.webp" alt="Second page of the sample report: ranked fix list, identified savings and guarantee check" width="800" height="1033" loading="lazy">
+      </a>
+    </div>
+    <div class="path">
+      <div><span>1</span><b>Free 30-minute call</b><em>to see whether I'm the right fit</em></div>
+      <div><span>2</span><b>Cost Check or Pilot</b><em>fixed price, clear result</em></div>
+      <div><span>3</span><b>Full build or monthly retainer</b><em>if the first step proved its value</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="s" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>From the shop floor to data platforms</h2>
+      <p>I started in manufacturing, programming CNC machines and paint robots, then moving production lines between countries as a process engineer. Each project had the same shape: <b>build something new, standardise it, and hand it over so it keeps working without me.</b></p>
+      <p>Analysing those lines led me to Power BI. A period in IT audit taught me access control and traceability, and Power BI led me to data platforms. I have built from zero four times: a factory relocation, a plant start-up, a BI function and a Fabric platform.</p>
+      <p>Today I design and build on Microsoft Fabric myself, so you work with the person who writes the code. I use AI coding agents with automated review checks, which is how a one-person practice can offer fixed prices. I work remotely from Wrocław, Poland, in English and Polish, with a small number of clients at a time.</p>
+      <p class="tools"><b>Tools:</b> Microsoft Fabric (Lakehouse, Delta, Data Factory, PySpark, SQL, OneLake security), Power BI (Direct Lake, DAX, TMDL and PBIR, row-level security), Git and CI, Deployment Pipelines, PostgreSQL, SQL Server, ServiceNow data, Entra ID.</p>
+    </div>
+    <ol class="timeline">
+      <li><b>CNC &amp; paint robot programmer → process engineer</b><span>Greenfield plant relocation, technology transfer from Norway and Denmark, standardised machine park</span></li>
+      <li><b>Process &amp; system engineer</b><span>Plant start-up in a global medical devices company</span></li>
+      <li><b>Reporting &amp; analysis specialist</b><span>EMEA reporting standards with a global team</span></li>
+      <li><b>IT environment &amp; process auditor</b><span>Audits of IT environments and business processes</span></li>
+      <li><b>Power BI developer</b><span>Sole BI developer in manufacturing; standards and training from scratch</span></li>
+      <li><b>Microsoft Fabric architect</b><span>Data platforms built from zero, on contract</span></li>
+      <li style="padding-bottom:0"><b>Education</b><span>Master in International Management (in English) · Bachelor of Engineering, Faculty of Informatics</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="s rule" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>We don't have Fabric yet. Is it too early to talk?</summary><p>No, it's a good moment. The expensive mistakes tend to happen in the first weeks: a capacity that is too big or too small, no separate environments, access rules added later. I can help you decide whether Fabric fits at all, and size it if it does.</p></details>
+      <details><summary>How do you price larger projects?</summary><p>The two starter packages have fixed prices. Larger projects are quoted as a fixed price after a short discovery, and ongoing architecture and support run as a monthly retainer. You know the cost before we start.</p></details>
+      <details><summary>How does the Cost Check guarantee work?</summary><p>If the report doesn't identify savings worth at least the fee over 12 months, there is no invoice, and you still keep the report. Savings are calculated from your capacity usage data at Microsoft list prices: a smaller capacity size, a cheaper pricing option, or capacity freed by the recommended fixes, valued as its share of your monthly capacity cost. The guarantee covers what the report identifies, whether or not the fixes are implemented, and it needs access to at least the last 14 days of the Capacity Metrics app. Full terms are in the quote.</p></details>
+      <details><summary>Can you work alongside our existing team?</summary><p>Yes, and I prefer it. Your people work with me during the build, so by handover they already know the platform.</p></details>
+      <details><summary>Do you work remotely? Which languages?</summary><p>Fully remote across the EU, in English or Polish. Meetings are scheduled in advance, and I can come on site for key workshops.</p></details>
+      <details><summary>Will you sign an NDA and work inside our tenant?</summary><p>Yes. I work in your tenant and your repositories under your security rules. Your data stays in your environment, and I never reuse client code.</p></details>
+      <details><summary>Do you use AI tools on client projects?</summary><p>Yes, for writing and reviewing code, under the same rules as a human developer: every change goes through Git, automated checks and my own review. Which AI tools are used and what they may access is agreed with you before the work starts.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="s contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Let's see if I'm the right fit</h2>
+      <p class="intro">Send a few sentences about your data and what you need. You get my honest take within one working day: how I would approach it and what it would cost. If I'm not the right person for it, I'll say so.</p>
+      <a class="bigmail" id="mail" href="#contact"><span id="mail-text">Email</span></a>
+      <p class="clinks"><a href="https://www.linkedin.com/in/patryk-oleszczak-b327bb137" target="_blank" rel="noopener">LinkedIn</a><a href="assets/Patryk_Oleszczak_Fabric_Architect_Portfolio.pdf" download>Portfolio (PDF)</a></p>
+      <p class="where">Wrocław, Poland · remote across the EU · B2B invoice with EU VAT</p>
+    </div>
+    <div class="ask">
+      <h3>Helpful to include</h3>
+      <ol>
+        <li>Where your data lives today (databases, SaaS, files)</li>
+        <li>Who uses the reports and which decisions they support</li>
+        <li>What you already have: Power BI, Fabric capacity, a data team</li>
+        <li>When you would like to start</li>
+      </ol>
+      <p class="note">Not sure yet? A short call is fine too. No preparation needed.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Patryk Oleszczak · VAT ID PL8952295366 · Wrocław, Poland</span>
+    <span>Microsoft Fabric and Power BI are trademarks of Microsoft.</span>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>
